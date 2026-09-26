@@ -51,7 +51,7 @@ rename_columns <- function(res, data_key){
   cohort_names <- unlist(lapply(cohorts, naming))
   res_names <- c("feature","variant_id","chr","pos","ref","alt","Allele", cohort_names,
                  "fixed_beta","fixed_sd","fixed_z","Random_Z","Fixed_P","Random_P",
-                 "Fixed_bonf","Random_bonf","Fixed_FDR","Random_FDR","qval")
+                 "Fixed_bonf","Random_bonf","Fixed_FDR","Random_FDR","Random_Bonf_FDR")
   
   colnames(res) <- res_names
   return(res)
