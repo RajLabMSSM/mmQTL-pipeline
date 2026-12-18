@@ -36,8 +36,24 @@ if (length(inputs) == 0) {
   quit(save = "no")
 }
 
-# Read and combine input files
-res <- map_df(inputs, read_tsv)
+read_sumstats <- function(input_file) {
+  readr::read_tsv(
+    input_file,
+    col_types = readr::cols(
+      .default   = readr::col_double(),
+      feature    = readr::col_character(),
+      variant_id = readr::col_character(),
+      chr        = readr::col_character(),
+      ref        = readr::col_character(),
+      alt        = readr::col_character(),
+      Allele     = readr::col_character()
+    ),
+    show_col_types = FALSE
+  )
+}
+
+# Read and combine all input files
+res <- purrr::map_dfr(inputs, read_sumstats)
 
 # Read the data_key file
 data_key <- read_tsv(opt$options$data_key)
