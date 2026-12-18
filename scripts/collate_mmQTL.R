@@ -143,7 +143,15 @@ if (QTL_type == "trans") {
 process_feature <- function(feature) {
   message(" * Processing feature: ", feature)
   
-  d <- read_tsv(files_loc[feature], col_types = list(Allele = "c"))
+  d <- readr::read_tsv(
+    files_loc[feature],
+    col_types = readr::cols(
+      .default = readr::col_double(),
+      Variant  = readr::col_character(),
+      Allele   = readr::col_character()
+    ),
+    show_col_types = FALSE
+  )
   
   # ignore empty or malformed files
   if (nrow(d) == 0 || !"fixed_z" %in% names(d)) return(NULL)
